@@ -1,10 +1,12 @@
+
 name: Build Roya Movie APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - '**'
+      - 'RoyaMovie_Android_Prototype.zip'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
@@ -25,10 +27,13 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: platform-tools
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
         run: |
@@ -62,10 +67,4 @@ jobs:
         with:
           name: RoyaMovie-APK
           path: output/RoyaMovie-debug.apk
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          log-accepted-android-sdk-licenses: false
 
