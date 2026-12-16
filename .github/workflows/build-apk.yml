@@ -34,7 +34,7 @@ jobs:
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-            - name: Extract project
+      - name: Extract project
         run: |
           unzip -q RoyaMovie_Android_Prototype.zip -d source
           PROJECT_DIR=$(dirname "$(find source -name settings.gradle.kts -type f | head -n 1)")
